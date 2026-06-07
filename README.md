@@ -430,10 +430,17 @@ Notes on the workflow:
 
 5) Netlify site environment variables (if you connect Netlify to GitHub to let Netlify build itself)
 
-- If you prefer Netlify to run the build itself (not recommended unless you configure a custom build image), set these in **Site → Site settings → Build & deploy → Environment**:
+- If you prefer Netlify to run the build itself, use the repo-provided script and set the build command to:
+  ```bash
+  bash scripts/netlify_build.sh
+  ```
+- This script installs Flutter in the Netlify build environment before building the web app.
+- Also set these env vars in **Site → Site settings → Build & deploy → Environment**:
   - `SUPABASE_URL`
   - `SUPABASE_ANON_KEY`
   - `GEMINI_API_KEY` (optional)
+
+> Note: Netlify’s default build image does not include Flutter, which is why the earlier build failed with `flutter: command not found`.
 
 6) Verify the deployment and demo flow
 
